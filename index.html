@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Heliojax</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=VT323&display=swap">
+	<link rel="stylesheet" href="css/style.css">
+	<script type="importmap">
+		{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+	</script>
+</head>
+<body>
+	<canvas id="scene" aria-label="Rotating planet. Drag to spin."></canvas>
+
+	<svg id="hud" aria-hidden="true">
+		<g id="reticle"></g>
+		<g id="leaders"></g>
+	</svg>
+
+	<div id="cards"></div>
+
+	<header class="topbar">
+		<a class="logo" href="#" aria-label="Heliojax home">HELIOJAX</a>
+		<button class="menu-btn" type="button" aria-label="Menu">
+			<span></span><span></span><span></span>
+		</button>
+	</header>
+
+	<section id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden>
+		<div class="dossier-frame">
+			<header class="dossier-head">
+				<span class="dossier-code"></span>
+				<h2 id="dossier-title"></h2>
+				<span class="dossier-coords"></span>
+				<button class="dossier-close" type="button" aria-label="Close">✕ CLOSE</button>
+			</header>
+			<div class="dossier-body">
+				<div class="carousel">
+					<div class="carousel-viewport">
+						<div class="carousel-track"></div>
+					</div>
+					<button class="carousel-btn carousel-prev" type="button" aria-label="Previous image">◀</button>
+					<button class="carousel-btn carousel-next" type="button" aria-label="Next image">▶</button>
+					<div class="carousel-foot">
+						<span class="carousel-caption"></span>
+						<span class="carousel-dots"></span>
+					</div>
+				</div>
+				<article class="dossier-summary">
+					<h3><span class="dossier-type"></span></h3>
+					<div class="dossier-text"></div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<div class="crt" aria-hidden="true"></div>
+	<div id="boot" aria-live="polite">INITIALIZING SURVEY GRID<span class="blink">_</span></div>
+
+	<script type="module" src="js/main.js"></script>
+</body>
+</html>
