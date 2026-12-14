@@ -1,11 +1,27 @@
 import * as THREE from 'three';
-import { LANDMARKS } from './landmarks.js';
-import { buildMercatorTexture, renderPlates } from './placeholder-art.js';
+import { load as parseYaml } from 'js-yaml';
+
+// ---------- world data ----------
+// The topographic map and landmarks come from a Markdown file with YAML front
+// matter (Grav page format), named by <body data-world="...">.
+// Paths inside it are resolved relative to that file.
+async function loadWorld(url) {
+	const text = await (await fetch(url)).text();
+	const world = parseYaml(text.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
+	const resolve = (p) => new URL(p, url).href;
+	return {
+		topography: resolve(world.topography.image),
+		landmarks: world.landmarks.map((lm) => ({
+			...lm,
+			summary: String(lm.summary).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
+			images: lm.images.map((im) => ({ src: resolve(im.src), caption: im.caption })),
+		})),
+	};
+}
+const WORLD = await loadWorld(new URL(document.body.dataset.world, document.baseURI).href);
+const LANDMARKS = WORLD.landmarks;
 
 // ---------- configuration ----------
-// Set to an image URL (Web Mercator, ±85.0511° lat, -180° lon at left edge) to
-// replace the generated placeholder topography.
-const TOPO_TEXTURE_URL = null;
 
 const MAX_CARDS = 8;
 const PLANET_RADIUS = 5;
@@ -29,11 +45,6 @@ function fmtLatLon(lat, lon) {
 	const f = (v, p, n) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? p : n}`;
 	return `${f(lat, 'N', 'S')} ${f(lon, 'E', 'W')}`;
 }
-
-const codeOf = (i) => `LM-${String(i + 1).padStart(2, '0')}`;
-
-// Let the boot screen paint before the texture is generated.
-await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 
 // ---------- renderer / scene ----------
 const canvas = document.getElementById('scene');
@@ -196,12 +207,7 @@ tiltGroup.add(spinGroup);
 scene.add(planetAnchor);
 
 async function loadTopoTexture() {
-	let tex;
-	if (TOPO_TEXTURE_URL) {
-		tex = await new THREE.TextureLoader().loadAsync(TOPO_TEXTURE_URL);
-	} else {
-		tex = new THREE.CanvasTexture(buildMercatorTexture(2048));
-	}
+	const tex = await new THREE.TextureLoader().loadAsync(WORLD.topography);
 	tex.colorSpace = THREE.SRGBColorSpace;
 	tex.wrapS = THREE.RepeatWrapping;
 	tex.wrapT = THREE.ClampToEdgeWrapping;
@@ -369,7 +375,7 @@ const cards = LANDMARKS.map((lm, i) => {
 	el.type = 'button';
 	el.className = 'card';
 	el.tabIndex = -1;
-	for (const [cls, text] of [['card-code', codeOf(i)], ['card-name', lm.name], ['card-meta', `${fmtLatLon(lm.lat, lm.lon)} · ${lm.type.toUpperCase()}`]]) {
+	for (const [cls, text] of [['card-code', lm.code], ['card-name', lm.name], ['card-meta', `${fmtLatLon(lm.lat, lm.lon)} · ${lm.type.toUpperCase()}`]]) {
 		const s = document.createElement('span');
 		s.className = cls;
 		s.textContent = text;
@@ -459,7 +465,6 @@ const dEls = {
 	prev: dossier.querySelector('.carousel-prev'),
 	next: dossier.querySelector('.carousel-next'),
 };
-const plateCache = new Map();
 let openIndex = -1, slide = 0, slides = [];
 
 function insetFromRect(r) {
@@ -477,14 +482,13 @@ function setSlide(n) {
 function openDossier(i) {
 	const c = cards[i], lm = c.lm;
 	openIndex = i;
-	dEls.code.textContent = codeOf(i);
+	dEls.code.textContent = lm.code;
 	dEls.title.textContent = lm.name;
 	dEls.coords.textContent = fmtLatLon(lm.lat, lm.lon);
 	dEls.type.textContent = `${lm.type.toUpperCase()} // SUMMARY`;
 	dEls.text.replaceChildren(...lm.summary.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
 
-	if (!plateCache.has(i)) plateCache.set(i, lm.images?.length ? lm.images : renderPlates(lm, codeOf(i)));
-	slides = plateCache.get(i);
+	slides = lm.images;
 	dEls.track.replaceChildren(...slides.map((s) => Object.assign(document.createElement('img'), { src: s.src, alt: s.caption, draggable: false })));
 	dEls.dots.replaceChildren(...slides.map((s, n) => {
 		const b = document.createElement('button');
