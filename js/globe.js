@@ -510,9 +510,19 @@ const cursor = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 window.addEventListener('pointermove', (e) => { cursor.x = e.clientX; cursor.y = e.clientY; });
 
 const focusState = { yaw: 0, pitch: 0, spinVel: BASE_SPIN, angle: null };
-const drag = { on: false, id: 0, x: 0, y: 0, t: 0, vel: 0 };
+const drag = { on: false, id: 0, x: 0, y: 0, t: 0, vel: 0, x0: 0, y0: 0, t0: 0 };
+
+// Tapping the focused planet shows or hides its cards. A tap is a press and release that moves under
+// TAP_SLOP pixels within TAP_TIME ms; anything else is a drag. The choice is kept per body (by page URL)
+// until the page is left, across After Dark rebuilds.
+const TAP_SLOP = 6, TAP_TIME = 350;
+const cardsHidden = new Set();
+const planetDisc = { x: 0, y: 0, r: 0 };
+const cardsOff = () => !!system?.focus && cardsHidden.has(system.focus.data.url);
+
 canvas.addEventListener('pointerdown', (e) => {
-	Object.assign(drag, { on: true, id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), vel: 0 });
+	const now = performance.now();
+	Object.assign(drag, { on: true, id: e.pointerId, x: e.clientX, y: e.clientY, t: now, vel: 0, x0: e.clientX, y0: e.clientY, t0: now });
 	canvas.setPointerCapture(e.pointerId);
 	canvas.classList.add('is-dragging');
 });
@@ -530,9 +540,19 @@ canvas.addEventListener('pointermove', (e) => {
 function endDrag(e) {
 	if (!drag.on || e.pointerId !== drag.id) return;
 	drag.on = false;
+	canvas.classList.remove('is-dragging');
+	const tap = e.type === 'pointerup'
+		&& Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < TAP_SLOP
+		&& performance.now() - drag.t0 < TAP_TIME;
+	if (tap) {
+		if (system?.focus && Math.hypot(e.clientX - planetDisc.x, e.clientY - planetDisc.y) <= planetDisc.r) {
+			const key = system.focus.data.url;
+			if (cardsHidden.has(key)) cardsHidden.delete(key); else cardsHidden.add(key);
+		}
+		return; // a tap keeps the current spin
+	}
 	// Momentum from the flick if the pointer was still moving on release.
 	focusState.spinVel = performance.now() - drag.t < 80 ? THREE.MathUtils.clamp(drag.vel, -8, 8) : 0;
-	canvas.classList.remove('is-dragging');
 }
 canvas.addEventListener('pointerup', endDrag);
 canvas.addEventListener('pointercancel', endDrag);
@@ -630,6 +650,7 @@ function updateHudAndCards(dt) {
 	const [cx, cy] = toScreen(planetCenter, W, H);
 	const vHalf = deg(camera.fov) / 2;
 	const Rs = ((H / 2) * (PLANET_RADIUS / Math.sqrt(camDist * camDist - PLANET_RADIUS * PLANET_RADIUS))) / Math.tan(vHalf);
+	Object.assign(planetDisc, { x: cx, y: cy, r: Rs });
 	reticle.setAttribute('transform', `translate(${cx} ${cy}) scale(${Rs}) rotate(${(performance.now() / 1000) * 4})`);
 
 	// Visible landmarks, ranked by screen distance to the cursor.
@@ -647,7 +668,7 @@ function updateHudAndCards(dt) {
 		}
 	}
 	visible.sort((a, b) => a.dist - b.dist);
-	const chosen = new Set(visible.slice(0, MAX_CARDS));
+	const chosen = new Set(cardsOff() ? [] : visible.slice(0, MAX_CARDS));
 
 	const left = [], right = [];
 	for (const c of chosen) {

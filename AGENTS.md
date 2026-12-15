@@ -57,6 +57,7 @@ Home (home.md)                      the primary world
 
 * Only published pages count. A page with `afterdark: true` is left out until a visitor switches After Dark on.
 * The scene draws every body in the system on every globe page; `globeJson()` walks up to the Home page to collect them. Only the focused body shows cards.
+* Tapping or clicking the focused planet (a press that moves under 6px, released within 350ms) hides or shows its cards; the choice is kept per body until the page is left. Dragging spins it.
 * A card's `target` is empty (its parent body) or a satellite id: the satellite's name in lower case with non-alphanumerics as `-`. The **Appears On** list comes from `Heliojax::cardTargetOptions()`.
 
 The wiki is a separate branch, usually a top-level page:
