@@ -12,12 +12,16 @@ use Grav\Common\Page\Medium\Medium;
 use Grav\Common\Theme;
 use Grav\Common\Utils;
 use Symfony\Component\Yaml\Yaml;
+use Twig\TwigFilter;
 use Twig\TwigFunction;
 
 class Heliojax extends Theme
 {
     /** Page templates that hold a globe: the system's root and the bodies under it. */
     private const array BODY_TEMPLATES = ['home', 'orbital_body'];
+
+    /** Page templates of the wiki section. */
+    private const array WIKI_TEMPLATES = ['wiki', 'wiki_article'];
 
     /** The shipped palette. Unset or invalid colours fall back to these. Keys match `palette.*` in blueprints.yaml. */
     public const array PALETTE = [
@@ -66,6 +70,32 @@ class Heliojax extends Theme
         $twig->addFunction(new TwigFunction('hj_card', $this->card(...)));
         $twig->addFunction(new TwigFunction('hj_fonts_css', $this->fontsCss(...)));
         $twig->addFunction(new TwigFunction('hj_colors_css', $this->colorsCss(...)));
+        $twig->addFunction(new TwigFunction('hj_wiki_root', $this->wikiRoot(...)));
+        $twig->addFilter(new TwigFilter('hj_without_first_heading', $this->withoutFirstHeading(...)));
+    }
+
+    // ---------------------------------------------------------------- wiki
+
+    /**
+     * The top of the wiki a page belongs to: the highest page in its unbroken chain of Wiki and Wiki Article
+     * ancestors, or the page itself. The sidebar tree and the breadcrumbs start there.
+     */
+    public function wikiRoot(PageInterface $page): PageInterface
+    {
+        $root = $page;
+        for ($parent = $page->parent(); $parent && in_array((string) $parent->template(), self::WIKI_TEMPLATES, true); $parent = $parent->parent()) {
+            $root = $parent;
+        }
+        return $root;
+    }
+
+    /**
+     * Rendered content without its first `<h1>`: the page title is shown in the header band above it, so a
+     * title repeated as the first heading of the page's markdown is dropped.
+     */
+    public function withoutFirstHeading(string $content): string
+    {
+        return preg_replace('/<h1\b[^>]*>.*?<\/h1>/is', '', $content, 1) ?? $content;
     }
 
     // ---------------------------------------------------------------- globe data

@@ -1,0 +1,54 @@
+{% import _self as wt %}
+{% import 'partials/wiki-macros.html.twig' as wm %}
+
+{# The whole wiki as a browsable tree, shown on every wiki page. Folders are collapsible; the branch holding the
+   current page opens by default, and js/wiki.js remembers what the visitor opened or closed. #}
+{% macro wiki_nav(nodes, current) %}
+    {% import 'partials/wiki-macros.html.twig' as wm %}
+    <ul class="wiki-tree">
+        {% for p in nodes|sort((a, b) => a.folder <=> b.folder) %}
+            {% set kids = p.children.published %}
+            {% set branch_id = 'wt-' ~ (p.route|trim('/')|replace({'/': '-'})) %}
+            <li class="wiki-node{{ kids|length ? ' wiki-dir' }}{{ p.route == current.route ? ' is-current' }}{{ p.activeChild ? ' is-active' }}">
+                {% if kids|length %}
+                    <div class="wiki-row">
+                        <button type="button" class="wiki-twist" data-twist="{{ branch_id }}"
+                                aria-expanded="{{ p.activeChild ? 'true' : 'false' }}" aria-controls="{{ branch_id }}"
+                                aria-label="Open or close {{ p.title|e('html_attr') }}">{{ wm.icon('chevron') }}</button>
+                        <a class="wiki-node-link wiki-dir-link" href="{{ p.url }}"{{ p.route == current.route ? ' aria-current="page"' }}>
+                            {{ wm.icon('folder') }}
+                            <span class="wiki-node-title">{{ p.title }}</span>
+                            <span class="wiki-node-count">{{ kids|length }}</span>
+                        </a>
+                    </div>
+                    <div class="wiki-branch{{ p.activeChild ? ' is-open' }}" id="{{ branch_id }}">
+                        {{ _self.wiki_nav(kids, current) }}
+                    </div>
+                {% else %}
+                    <a class="wiki-node-link" href="{{ p.url }}"{{ p.route == current.route ? ' aria-current="page"' }}>
+                        {{ wm.icon('file') }}
+                        <span class="wiki-node-title">{{ p.title }}</span>
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endmacro %}
+
+{% set wiki_root = hj_wiki_root(page) %}
+<div class="wiki-sidebar-head">
+    <a class="wiki-sidebar-label" href="{{ wiki_root.url }}">{{ wiki_root.title }}</a>
+    <button type="button" class="wiki-drawer-toggle" aria-expanded="false" aria-controls="wiki-sidebar-body">
+        {{ wm.icon('list') }} Browse
+    </button>
+</div>
+
+<div class="wiki-sidebar-body" id="wiki-sidebar-body">
+    {{ wt.wiki_nav(wiki_root.children.published, page) }}
+
+    {# Filled by js/wiki.js from the article's headings. Hidden until it has items. #}
+    <nav class="wiki-toc" id="wiki-toc" hidden aria-label="Table of contents">
+        <span class="wiki-sidebar-label">On this page</span>
+        <ul class="wiki-toc-list"></ul>
+    </nav>
+</div>

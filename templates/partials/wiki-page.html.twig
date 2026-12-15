@@ -1,0 +1,30 @@
+{# The wiki's two-column layout, shared by the Wiki and Wiki Article templates: the header band and breadcrumbs,
+   then the tree sidebar beside the main column. `listing` picks the main column: the page's sections and
+   entries, or the page as an article. #}
+{% import 'partials/wiki-macros.html.twig' as wm %}
+<div class="hj-sheet hj-sheet--wide{{ listing ? ' wiki-listing' : ' wiki-article' }}" data-afterdark-region="content">
+    {% include 'partials/content-header.html.twig' %}
+    {% if page.header.show_breadcrumbs ?? true %}
+        {% include 'partials/wiki-breadcrumbs.html.twig' %}
+    {% endif %}
+    <div class="wiki-layout">
+        <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki navigation">
+            {% include 'partials/wiki-sidebar.html.twig' %}
+        </aside>
+        <div class="wiki-main">
+            {% if listing %}
+                {% set intro = page.content|hj_without_first_heading %}
+                {% if intro|striptags|trim is not empty %}
+                    <div class="wiki-page-intro hj-prose">{{ intro|raw }}</div>
+                {% endif %}
+                {% include 'partials/wiki-listing.html.twig' %}
+            {% else %}
+                <article class="hj-prose">
+                    {{ page.content|hj_without_first_heading|raw }}
+                </article>
+                <footer class="wiki-article-tags">{{ wm.tags(page, 0) }}</footer>
+                {% include 'partials/wiki-prevnext.html.twig' %}
+            {% endif %}
+        </div>
+    </div>
+</div>

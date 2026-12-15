@@ -1,9 +1,18 @@
 {% extends 'partials/base.html.twig' %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    {% do assets.addCss('theme://css/wiki.css', 99) %}
+{% endblock %}
+
+{% block body_classes %}{{ parent() }} hj--content{% endblock %}
+
 {% block content %}
-    <article class="hj-article">
-        <h1>{{ 'PLUGIN_ERROR.ERROR'|t }} {{ page.header.http_response_code }}</h1>
-        {{ page.content|raw }}
-        <p><a href="{{ home_url }}">Back to home</a></p>
-    </article>
+    <div class="hj-sheet">
+        {% include 'partials/content-header.html.twig' with { title: 'PLUGIN_ERROR.ERROR'|t ~ ' ' ~ page.header.http_response_code, lead: '' } %}
+        <article class="hj-prose">
+            {{ page.content|hj_without_first_heading|raw }}
+            <p><a href="{{ home_url }}">Back to home</a></p>
+        </article>
+    </div>
 {% endblock %}

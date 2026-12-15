@@ -1,0 +1,56 @@
+{# Helpers for the wiki templates, ported from Grava the HUD's partials/wiki-macros.html.twig. Nested calls use
+   _self: macros imported into a template body are not available inside other macro bodies. #}
+
+{# Small line icons, drawn in the current text colour (Grava the HUD used Font Awesome for these). #}
+{% macro icon(name) %}
+    {%- set paths = {
+        chevron: 'M6 3l5 5-5 5',
+        folder: 'M1.5 3.5h4.5l1.5 1.5h7v8h-13z',
+        file: 'M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3M5.5 8h5M5.5 10.5h5',
+        list: 'M1.5 3.5h13M1.5 8h13M1.5 12.5h13'
+    } -%}
+    <svg class="hj-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="{{ paths[name] }}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+{%- endmacro %}
+
+{# Excerpt for listing rows: the page's description, else its summary without headings, with alert markers and
+   image lines dropped, cut at 220 characters. #}
+{% macro excerpt(p) %}
+    {% set text = p.header.description ?: (p.summary|regex_replace('/<h[1-6]\\b[^>]*>.*?<\\/h[1-6]>/is', '')|striptags|trim) %}
+    {% if text %}
+        {% set clean = [] %}
+        {% for line in text|split('\n') %}
+            {% if line|trim and not (line starts with ':::') and not (line starts with '#') and not ('![' in line) %}
+                {% set clean = clean|merge([line|trim]) %}
+            {% endif %}
+        {% endfor %}
+        {% set text = clean|join(' ')|trim|replace({'&#039;': "'", '&quot;': '"', '&#39;': "'", '&amp;': '&'}) %}
+        {% if text %}
+            <p class="wiki-entry-excerpt">{{ (text|length > 220 ? text|slice(0, 220) ~ '…' : text)|replace({'<': '&lt;', '>': '&gt;'})|raw }}</p>
+        {% endif %}
+    {% endif %}
+{% endmacro %}
+
+{# Last change: front-matter `modified:`, then `date:`, then the file's modification time. #}
+{% macro date(p) %}
+    {% set updated = p.header.modified ?: p.header.date ?: p.modified|default(null) %}
+    {% if updated %}
+        <span class="wiki-entry-date">{{ updated|date('d-m-Y') }}</span>
+    {% endif %}
+{% endmacro %}
+
+{# Tag chips from the `wikitags` front-matter field. `limit` caps the chips on listing rows; 0 shows all. #}
+{% macro tags(p, limit) %}
+    {% set ts = p.header.wikitags|default([]) %}
+    {% if ts is not iterable %}
+        {% set ts = [ts] %}
+    {% endif %}
+    {% set ts = ts|map(t => t|trim)|filter(t => t is not empty) %}
+    {% if limit > 0 %}
+        {% set ts = ts|slice(0, limit) %}
+    {% endif %}
+    {% if ts|length %}
+        <span class="wiki-entry-tags">
+            {%- for t in ts %}<span class="wiki-tag">{{ t }}</span>{% endfor -%}
+        </span>
+    {% endif %}
+{% endmacro %}

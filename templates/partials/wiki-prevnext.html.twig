@@ -1,0 +1,31 @@
+{# Previous and next article in the same folder, in title order. Folders are skipped. `sort` keeps the original
+   keys, so the list is rebuilt with merge before neighbours are looked up by position. #}
+{% set siblings = [] %}
+{% for s in page.parent.children.published|sort((a, b) => a.title <=> b.title) %}
+    {% if s.children.published|length == 0 %}
+        {% set siblings = siblings|merge([s]) %}
+    {% endif %}
+{% endfor %}
+
+{% for s in siblings %}
+    {% if s.route == page.route %}
+        {% set prev = loop.index0 > 0 ? siblings[loop.index0 - 1] : null %}
+        {% set next = loop.index0 < siblings|length - 1 ? siblings[loop.index0 + 1] : null %}
+        {% if prev or next %}
+            <nav class="wiki-prevnext" aria-label="Previous and next page">
+                {% if prev %}
+                    <a class="wiki-prevnext-link wiki-prev" href="{{ prev.url }}">
+                        <span class="wiki-prevnext-label">Previous</span>
+                        <span class="wiki-prevnext-title">{{ prev.title }}</span>
+                    </a>
+                {% endif %}
+                {% if next %}
+                    <a class="wiki-prevnext-link wiki-next" href="{{ next.url }}">
+                        <span class="wiki-prevnext-label">Next</span>
+                        <span class="wiki-prevnext-title">{{ next.title }}</span>
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+{% endfor %}

@@ -1,0 +1,15 @@
+title: Wiki Article
+'@extends':
+  type: default
+  context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      fields:
+        wiki:
+          type: tab
+          title: Wiki
+          import@:
+            type: partials/wiki
+            context: blueprints://pages

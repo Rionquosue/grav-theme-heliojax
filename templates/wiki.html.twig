@@ -1,0 +1,19 @@
+{% extends 'partials/base.html.twig' %}
+
+{# A wiki page: with published sub-pages it lists them, without it reads as an article. #}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {% do assets.addCss('theme://css/wiki.css', 99) %}
+{% endblock %}
+
+{% block body_classes %}{{ parent() }} hj--content hj--wiki{% endblock %}
+
+{% block content %}
+    {% include 'partials/wiki-page.html.twig' with { listing: page.children.published|length > 0 } %}
+{% endblock %}
+
+{% block bottom %}
+    {{ parent() }}
+    <script src="{{ url('theme://js/wiki.js') }}" defer></script>
+{% endblock %}

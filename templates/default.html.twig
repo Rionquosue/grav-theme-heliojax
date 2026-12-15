@@ -1,8 +1,17 @@
 {% extends 'partials/base.html.twig' %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    {% do assets.addCss('theme://css/wiki.css', 99) %}
+{% endblock %}
+
+{% block body_classes %}{{ parent() }} hj--content{% endblock %}
+
 {% block content %}
-    <article class="hj-article" data-afterdark-region="content">
-        <h1>{{ page.title }}</h1>
-        {{ page.content|raw }}
-    </article>
+    <div class="hj-sheet" data-afterdark-region="content">
+        {% include 'partials/content-header.html.twig' %}
+        <article class="hj-prose">
+            {{ page.content|hj_without_first_heading|raw }}
+        </article>
+    </div>
 {% endblock %}

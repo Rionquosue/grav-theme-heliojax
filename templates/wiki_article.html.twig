@@ -1,0 +1,19 @@
+{% extends 'partials/base.html.twig' %}
+
+{# A wiki page always shown as an article, even when it has sub-pages. #}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {% do assets.addCss('theme://css/wiki.css', 99) %}
+{% endblock %}
+
+{% block body_classes %}{{ parent() }} hj--content hj--wiki{% endblock %}
+
+{% block content %}
+    {% include 'partials/wiki-page.html.twig' with { listing: false } %}
+{% endblock %}
+
+{% block bottom %}
+    {{ parent() }}
+    <script src="{{ url('theme://js/wiki.js') }}" defer></script>
+{% endblock %}

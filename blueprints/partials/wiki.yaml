@@ -1,0 +1,27 @@
+form:
+  fields:
+    header.subtitle:
+      type: text
+      label: Subtitle
+      help: 'Shown under the title in the header band.'
+    header.description:
+      type: textarea
+      label: Excerpt
+      help: 'Shown under this page''s title in wiki listings. Empty uses the start of the page''s text.'
+    header.wikitags:
+      type: selectize
+      label: Tags
+      help: 'Shown as chips under the article and on its listing row.'
+      validate:
+        type: commalist
+    header.show_breadcrumbs:
+      type: toggle
+      label: Breadcrumbs
+      help: 'The trail from the top of the wiki to this page, under the header band.'
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool

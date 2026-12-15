@@ -1,0 +1,21 @@
+{% import _self as wb %}
+
+{# The trail from the top of the wiki to the current page. #}
+{% macro trail(p, root, depth) %}
+    {% if p and depth > 0 %}
+        {% if p.route != root.route %}
+            {{ _self.trail(p.parent, root, depth - 1) }}
+        {% endif %}
+        <li><a href="{{ p.url }}">{{ p.title }}</a></li>
+    {% endif %}
+{% endmacro %}
+
+{% set wiki_root = hj_wiki_root(page) %}
+{% if page.route != wiki_root.route %}
+    <nav class="wiki-breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            {{ wb.trail(page.parent, wiki_root, 8) }}
+            <li aria-current="page">{{ page.title }}</li>
+        </ol>
+    </nav>
+{% endif %}

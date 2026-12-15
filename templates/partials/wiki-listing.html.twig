@@ -1,0 +1,36 @@
+{% import 'partials/wiki-macros.html.twig' as wm %}
+
+{# Sections and entries for a wiki page that has children. A child with children of its own is a section, its
+   pages listed under it; a child without is a row on its own. Sections follow the folder order; entries inside
+   them are in title order. #}
+{% for section in page.children.published|sort((a, b) => a.folder <=> b.folder) %}
+    {% set entries = section.children.published|sort((a, b) => a.title <=> b.title) %}
+    {% if entries|length %}
+        <section class="wiki-section">
+            <h2>
+                <a href="{{ section.url }}">{{ section.title }}</a>
+                <span class="wiki-section-count">{{ entries|length }}</span>
+            </h2>
+            {{ wm.excerpt(section) }}
+            <ul class="wiki-entry-list">
+                {% for p in entries %}
+                    <li class="wiki-entry">
+                        <a class="wiki-entry-title" href="{{ p.url }}">{{ p.title }}</a>
+                        {{ wm.excerpt(p) }}
+                        {{ wm.date(p) }}
+                        {{ wm.tags(p, 4) }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% else %}
+        <ul class="wiki-entry-list">
+            <li class="wiki-entry wiki-entry-standalone">
+                <a class="wiki-entry-title" href="{{ section.url }}">{{ section.title }}</a>
+                {{ wm.excerpt(section) }}
+                {{ wm.date(section) }}
+                {{ wm.tags(section, 4) }}
+            </li>
+        </ul>
+    {% endif %}
+{% endfor %}
