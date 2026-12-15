@@ -6,7 +6,7 @@ title: Heliojax
 # Projection: Web Mercator (latitude ±85.0511°), north at the top,
 # longitude -180° at the left edge, +180° at the right edge.
 topography:
-  image: topography.png
+  image: Placeholder/topography.png
 
 # Landmarks shown on the globe. lat/lon in degrees, north and east positive.
 # summary: paragraphs separated by a blank line.
@@ -22,11 +22,11 @@ landmarks:
 
       Survey crews report vent temperatures rising each cycle. The settlement of Lowfire clings to the southern rim.
     images:
-      - src: images/lm-01-survey.webp
+      - src: Placeholder/images/lm-01-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-01-profile.webp
+      - src: Placeholder/images/lm-01-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-01-scan.webp
+      - src: Placeholder/images/lm-01-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-02
     name: "The Ember Steppe"
@@ -38,11 +38,11 @@ landmarks:
 
       The steppe clans keep no maps; routes are sung and passed down.
     images:
-      - src: images/lm-02-survey.webp
+      - src: Placeholder/images/lm-02-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-02-profile.webp
+      - src: Placeholder/images/lm-02-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-02-scan.webp
+      - src: Placeholder/images/lm-02-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-03
     name: "Port Ossory"
@@ -54,11 +54,11 @@ landmarks:
 
       Trade charter held by the Ossory Compact.
     images:
-      - src: images/lm-03-survey.webp
+      - src: Placeholder/images/lm-03-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-03-profile.webp
+      - src: Placeholder/images/lm-03-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-03-scan.webp
+      - src: Placeholder/images/lm-03-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-04
     name: "Kethran Rift"
@@ -70,11 +70,11 @@ landmarks:
 
       Seismic stations line both walls.
     images:
-      - src: images/lm-04-survey.webp
+      - src: Placeholder/images/lm-04-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-04-profile.webp
+      - src: Placeholder/images/lm-04-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-04-scan.webp
+      - src: Placeholder/images/lm-04-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-05
     name: "Glasswater Basin"
@@ -86,11 +86,11 @@ landmarks:
 
       Salt harvesters work the evaporite flats on its western margin.
     images:
-      - src: images/lm-05-survey.webp
+      - src: Placeholder/images/lm-05-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-05-profile.webp
+      - src: Placeholder/images/lm-05-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-05-scan.webp
+      - src: Placeholder/images/lm-05-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-06
     name: "Spire of Undal"
@@ -102,11 +102,11 @@ landmarks:
 
       Orbital imaging shows it casts no thermal shadow.
     images:
-      - src: images/lm-06-survey.webp
+      - src: Placeholder/images/lm-06-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-06-profile.webp
+      - src: Placeholder/images/lm-06-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-06-scan.webp
+      - src: Placeholder/images/lm-06-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-07
     name: "Marrow Delta"
@@ -118,11 +118,11 @@ landmarks:
 
       Rice terraces climb the older delta lobes.
     images:
-      - src: images/lm-07-survey.webp
+      - src: Placeholder/images/lm-07-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-07-profile.webp
+      - src: Placeholder/images/lm-07-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-07-scan.webp
+      - src: Placeholder/images/lm-07-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-08
     name: "Hollowcrown Massif"
@@ -134,11 +134,11 @@ landmarks:
 
       Passes are open for eleven weeks of the year.
     images:
-      - src: images/lm-08-survey.webp
+      - src: Placeholder/images/lm-08-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-08-profile.webp
+      - src: Placeholder/images/lm-08-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-08-scan.webp
+      - src: Placeholder/images/lm-08-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-09
     name: "Sable Archipelago"
@@ -150,11 +150,11 @@ landmarks:
 
       Each island keeps its own calendar.
     images:
-      - src: images/lm-09-survey.webp
+      - src: Placeholder/images/lm-09-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-09-profile.webp
+      - src: Placeholder/images/lm-09-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-09-scan.webp
+      - src: Placeholder/images/lm-09-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-10
     name: "Ironvein Canyon"
@@ -166,11 +166,11 @@ landmarks:
 
       The mining town of Sunder sits at the confluence of its two arms.
     images:
-      - src: images/lm-10-survey.webp
+      - src: Placeholder/images/lm-10-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-10-profile.webp
+      - src: Placeholder/images/lm-10-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-10-scan.webp
+      - src: Placeholder/images/lm-10-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-11
     name: "Thessaly Station"
@@ -182,11 +182,11 @@ landmarks:
 
       Its archive holds the longest continuous orbital record on the planet.
     images:
-      - src: images/lm-11-survey.webp
+      - src: Placeholder/images/lm-11-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-11-profile.webp
+      - src: Placeholder/images/lm-11-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-11-scan.webp
+      - src: Placeholder/images/lm-11-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-12
     name: "Duskwater Trench"
@@ -198,11 +198,11 @@ landmarks:
 
       Sonar returns from its floor are inconsistent between passes.
     images:
-      - src: images/lm-12-survey.webp
+      - src: Placeholder/images/lm-12-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-12-profile.webp
+      - src: Placeholder/images/lm-12-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-12-scan.webp
+      - src: Placeholder/images/lm-12-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-13
     name: "Amberfall"
@@ -214,11 +214,11 @@ landmarks:
 
       Visible from orbit in late summer.
     images:
-      - src: images/lm-13-survey.webp
+      - src: Placeholder/images/lm-13-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-13-profile.webp
+      - src: Placeholder/images/lm-13-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-13-scan.webp
+      - src: Placeholder/images/lm-13-scan.webp
         caption: "Regional orbital relief scan"
   - code: LM-14
     name: "Old Meridian Observatory"
@@ -230,10 +230,10 @@ landmarks:
 
       All coordinates are measured from this stone.
     images:
-      - src: images/lm-14-survey.webp
+      - src: Placeholder/images/lm-14-survey.webp
         caption: "Local topographic survey"
-      - src: images/lm-14-profile.webp
+      - src: Placeholder/images/lm-14-profile.webp
         caption: "East–west elevation transect"
-      - src: images/lm-14-scan.webp
+      - src: Placeholder/images/lm-14-scan.webp
         caption: "Regional orbital relief scan"
 ---
