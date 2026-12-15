@@ -1,0 +1,18 @@
+{# Menu panel: the visible top-level pages; under the Home page, its Orbital Body sub-pages. #}
+<ul class="hj-nav">
+    {% for p in grav.pages.root.children.visible %}
+        <li>
+            <a href="{{ p.url }}"{% if p.active %} aria-current="page"{% endif %}>{{ p.menu }}</a>
+            {% if p.template == 'home' %}
+                {% set bodies = p.children.published|filter(c => c.template == 'orbital_body') %}
+                {% if bodies|length %}
+                    <ul>
+                        {% for b in bodies %}
+                            <li><a href="{{ b.url }}"{% if b.active or b.activeChild %} aria-current="page"{% endif %}>{{ b.menu }}</a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,44 @@
+{# The expanded card: a full-page frame with the card's carousel and summary.
+   With `card` (hj_card()), it is rendered filled in, for the Card page itself. Without, it is empty and
+   hidden, and js/globe.js fills it when a card on the globe is clicked. #}
+{% set c = card ?? null %}
+{% macro coord(v, pos, neg) %}{{ v|abs|number_format(2) }}°{{ v >= 0 ? pos : neg }}{% endmacro %}
+<section id="hj-dossier" class="hj-dossier{{ c ? ' is-static' }}" aria-labelledby="hj-dossier-title"{% if not c %} role="dialog" aria-modal="true" hidden{% endif %}>
+    <div class="hj-dossier__frame">
+        <header class="hj-dossier__head">
+            <span class="hj-dossier__code">{{ c.code ?? '' }}</span>
+            <h1 id="hj-dossier-title" class="hj-dossier__title">{{ c.title ?? '' }}</h1>
+            <span class="hj-dossier__coords">{% if c %}{{ _self.coord(c.lat, 'N', 'S') }} {{ _self.coord(c.lon, 'E', 'W') }}{% endif %}</span>
+            {% if c %}
+                <a class="hj-dossier__close" href="{{ page.parent.url }}">✕ CLOSE</a>
+            {% else %}
+                <button class="hj-dossier__close" type="button">✕ CLOSE</button>
+            {% endif %}
+        </header>
+        <div class="hj-dossier__body">
+            <div class="hj-carousel"{% if c and not c.carousel %} hidden{% endif %}>
+                <div class="hj-carousel__viewport">
+                    <div class="hj-carousel__track">
+                        {% for m in c.carousel ?? [] %}
+                            {% if m.type == 'video' %}
+                                <video src="{{ m.url }}" controls preload="metadata" data-caption="{{ m.caption }}"></video>
+                            {% else %}
+                                <img src="{{ m.url }}" alt="{{ m.alt }}" data-caption="{{ m.caption }}" draggable="false">
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                <button class="hj-carousel__btn hj-carousel__prev" type="button" aria-label="Previous">◀</button>
+                <button class="hj-carousel__btn hj-carousel__next" type="button" aria-label="Next">▶</button>
+                <div class="hj-carousel__foot">
+                    <span class="hj-carousel__caption"></span>
+                    <span class="hj-carousel__dots"></span>
+                </div>
+            </div>
+            <article class="hj-dossier__summary">
+                <h2 class="hj-dossier__type">{{ c ? (c.subtitle ? c.subtitle|upper ~ ' // ') ~ 'SUMMARY' }}</h2>
+                <div class="hj-dossier__text">{{ (c.html ?? '')|raw }}</div>
+            </article>
+        </div>
+    </div>
+</section>

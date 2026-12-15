@@ -1,0 +1,8 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    <div data-afterdark-region="card">
+        {% include 'partials/dossier.html.twig' with {card: hj_card(page)} %}
+    </div>
+    <script type="module" src="{{ url('theme://js/dossier.js') }}"></script>
+{% endblock %}

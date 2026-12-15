@@ -1,0 +1,12 @@
+enabled: true
+fonts:
+  logo: []
+  header: []
+  body: []
+palette:
+  primary: '#FFB02E'
+  active: '#FFD84A'
+  inactive: '#7A4410'
+  logo: '#FFD84A'
+  header: '#FFD84A'
+  body: '#F3C98A'

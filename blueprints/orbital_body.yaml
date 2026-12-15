@@ -1,0 +1,15 @@
+title: Orbital Body
+'@extends':
+  type: default
+  context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      fields:
+        globe:
+          type: tab
+          title: Globe
+          import@:
+            type: partials/globe
+            context: blueprints://pages

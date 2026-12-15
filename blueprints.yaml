@@ -1,0 +1,78 @@
+name: Heliojax
+slug: heliojax
+type: theme
+version: 0.1.0
+description: "A worldbuilding splash theme for **Grav**: a rotating WebGL globe in orbit, with landmark cards from sub-pages"
+icon: globe
+author:
+  name: Rionquosue
+  url: https://github.com/Rionquosue
+homepage: https://github.com/Rionquosue/grav-theme-heliojax
+keywords: theme, worldbuilding, globe, map, webgl, three.js, sci-fi
+license: MIT
+
+dependencies:
+  - { name: grav, version: '>=2.2.45' }
+
+form:
+  validation: loose
+  fields:
+    fonts_section:
+      type: section
+      title: 'Fonts'
+      underline: true
+      fields:
+        fonts.logo:
+          type: media
+          label: 'Decorative / Logo Font'
+          multiple: true
+          sources: [site]
+          help: 'Font files (WOFF2, WOFF, TTF or OTF) from the Media library, one per weight and style. The site title and expanded card titles. Empty uses Orbitron.'
+        fonts.header:
+          type: media
+          label: 'Header Font'
+          multiple: true
+          sources: [site]
+          help: 'Headings, card names, labels and buttons. Empty uses VT323.'
+        fonts.body:
+          type: media
+          label: 'Body Font'
+          multiple: true
+          sources: [site]
+          help: 'Paragraphs and card summaries. Empty uses Share Tech Mono.'
+
+    colors_section:
+      type: section
+      title: 'Colours'
+      underline: true
+      fields:
+        palette.primary:
+          type: colorpicker
+          label: 'Primary'
+          default: '#FFB02E'
+          help: 'Outlines, leader lines, orbit paths, the globe rim and other UI chrome.'
+        palette.active:
+          type: colorpicker
+          label: 'Activated Element'
+          default: '#FFD84A'
+          help: 'Hovered and focused cards and buttons, landmark pins and the current carousel image.'
+        palette.inactive:
+          type: colorpicker
+          label: 'Inactive Element'
+          default: '#7A4410'
+          help: 'Dimmed lines, the orbit grid, dividers and carousel markers that are not selected.'
+        palette.logo:
+          type: colorpicker
+          label: 'Logo / Decorative Text'
+          default: '#FFD84A'
+          help: 'The site title and expanded card titles.'
+        palette.header:
+          type: colorpicker
+          label: 'Header Text'
+          default: '#FFD84A'
+          help: 'Headings, card names and labels.'
+        palette.body:
+          type: colorpicker
+          label: 'Body Text'
+          default: '#F3C98A'
+          help: 'Paragraphs and card summaries.'

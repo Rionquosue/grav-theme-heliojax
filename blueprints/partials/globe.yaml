@@ -1,0 +1,35 @@
+form:
+  fields:
+    header.globe.texture:
+      type: media
+      label: World Texture
+      sources: [page, site, url]
+      help: 'The topographic map wrapped onto this body: Web Mercator (latitude ±85.0511°), north at the top, longitude -180° at the left edge. From this page, the Media library or a URL.'
+    header.globe.au:
+      type: number
+      label: Distance from the Sun (AU)
+      default: 1
+      validate:
+        type: number
+        min: 0.1
+      help: 'Orbit size, in astronomical units. 1 AU orbits at the default distance; the orbit period grows with distance.'
+    header.globe.satellites:
+      name: satellites
+      type: list
+      label: Satellites
+      help: 'Bodies orbiting this one, nearest first. A Card page can be placed on a satellite with its Appears On setting.'
+      fields:
+        .name:
+          type: text
+          label: Name
+          help: 'Shown in the Card page''s Appears On list. Names identify satellites, so keep them unique.'
+        .model:
+          type: media
+          label: Model
+          sources: [page, site, url]
+          help: 'A glTF model (.glb or .gltf), scaled to the satellite''s size. Empty uses a sphere.'
+        .texture:
+          type: media
+          label: Texture
+          sources: [page, site, url]
+          help: 'An image wrapped onto the satellite: equirectangular for a sphere, the model''s own UV layout for a model.'

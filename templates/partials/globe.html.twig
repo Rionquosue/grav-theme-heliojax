@@ -1,0 +1,14 @@
+{# The globe scene for a Home or Orbital Body page. The scene data (hj_globe_json) sits in its own
+   After Dark region, so switching After Dark swaps only the data; js/globe.js then rebuilds the system. #}
+<canvas id="hj-scene" class="hj-scene" aria-label="Rotating globe. Drag to spin."></canvas>
+<svg id="hj-hud" class="hj-hud" aria-hidden="true">
+    <g class="hj-reticle"></g>
+    <g class="hj-leaders"></g>
+</svg>
+<div id="hj-cards" class="hj-cards"></div>
+<div data-afterdark-region="globe-data">
+    <script type="application/json" id="hj-globe-data">{{ hj_globe_json(page)|raw }}</script>
+</div>
+{% include 'partials/dossier.html.twig' %}
+<div id="hj-boot" class="hj-boot" aria-live="polite">INITIALIZING SURVEY GRID<span class="hj-blink">_</span></div>
+<script type="module" src="{{ url('theme://js/globe.js') }}"></script>

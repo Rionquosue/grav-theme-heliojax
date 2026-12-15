@@ -1,0 +1,9 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    <article class="hj-article">
+        <h1>{{ 'PLUGIN_ERROR.ERROR'|t }} {{ page.header.http_response_code }}</h1>
+        {{ page.content|raw }}
+        <p><a href="{{ home_url }}">Back to home</a></p>
+    </article>
+{% endblock %}

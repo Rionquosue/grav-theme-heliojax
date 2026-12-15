@@ -1,0 +1,8 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    <article class="hj-article" data-afterdark-region="content">
+        <h1>{{ page.title }}</h1>
+        {{ page.content|raw }}
+    </article>
+{% endblock %}

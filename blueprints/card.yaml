@@ -1,0 +1,54 @@
+title: Card
+'@extends':
+  type: default
+  context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      fields:
+        card:
+          type: tab
+          title: Card
+          fields:
+            header.code:
+              type: text
+              label: Code
+              help: 'Short label shown above the name, e.g. LM-01.'
+            header.subtitle:
+              type: text
+              label: Type
+              help: 'Shown after the coordinates, e.g. Volcanic.'
+            header.lat:
+              type: number
+              label: Latitude
+              help: 'Degrees, north positive.'
+              validate:
+                type: number
+                min: -90
+                max: 90
+            header.lon:
+              type: number
+              label: Longitude
+              help: 'Degrees, east positive.'
+              validate:
+                type: number
+                min: -180
+                max: 180
+            header.target:
+              type: select
+              label: Appears On
+              default: ''
+              help: 'The parent Home or Orbital Body page, or one of its satellites.'
+              data-options@: '\Grav\Theme\Heliojax::cardTargetOptions'
+            header.preview:
+              type: media
+              label: Card Preview
+              sources: [page, site, url]
+              help: 'Image at the top of the card on the globe. Empty shows no image.'
+            header.carousel:
+              type: media
+              label: Card Carousel
+              multiple: true
+              sources: [page, site, url]
+              help: 'Images and videos for the expanded card, in order. Captions come from each file''s description.'

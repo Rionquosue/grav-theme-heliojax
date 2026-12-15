@@ -1,0 +1,59 @@
+{# Page shell, trimmed from Grava the HUD's partials/base.html.twig: head and assets, the top bar
+   (logo, After Dark switch, menu button), the content block, the menu panel and the CRT overlay. #}
+<!DOCTYPE html>
+<html lang="{{ grav.language.getActive ?: grav.config.site.default_lang }}">
+<head>
+{% block head deferred %}
+    <meta charset="utf-8">
+    <title>{% if page.title %}{{ page.title|e('html') }} | {% endif %}{{ site.title|e('html') }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    {% include 'partials/metadata.html.twig' %}
+    <link rel="canonical" href="{{ page.url(true, true) }}">
+{% endblock head %}
+
+{% block stylesheets %}
+    {% do assets.addCss('theme://css/heliojax.css', 100) %}
+{% endblock %}
+
+{% block javascripts %}{% endblock %}
+
+{% block assets deferred %}
+    {{ assets.css()|raw }}
+    <style>
+{{ hj_colors_css()|raw }}
+{{ hj_fonts_css()|raw }}
+    </style>
+    {{ assets.js()|raw }}
+{% endblock %}
+    <script type="importmap">{"imports":{"three":"{{ url('theme://js/vendor/three/three.module.js') }}","three/addons/":"{{ url('theme://js/vendor/three/addons') }}/"}}</script>
+</head>
+<body class="hj{% block body_classes %}{{ page.header.body_classes ? ' ' ~ page.header.body_classes }}{% endblock %}">
+{% block header %}
+    <header class="hj-topbar">
+        {% include 'partials/logo.html.twig' %}
+        <div class="hj-topbar__actions">
+            {% if config.plugins.afterdark.enabled %}
+                <div class="hj-afterdark">{% include 'partials/afterdark-toggle.html.twig' %}</div>
+            {% endif %}
+            <button class="hj-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hj-menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav id="hj-menu" class="hj-menu" aria-label="Site" data-afterdark-region="menu" hidden>
+        {% include 'partials/navigation.html.twig' %}
+    </nav>
+{% endblock %}
+
+    <main id="hj-main" class="hj-main">
+    {% block content %}{% endblock %}
+    </main>
+
+    <div class="hj-crt" aria-hidden="true"></div>
+
+{% block bottom %}
+    <script type="module" src="{{ url('theme://js/menu.js') }}"></script>
+    {{ assets.js('bottom')|raw }}
+{% endblock %}
+</body>
+</html>
