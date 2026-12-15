@@ -7,6 +7,8 @@
     {% do assets.addCss('theme://css/wiki.css', 99) %}
 {% endblock %}
 
+{% block afterdark_place %}bar{% endblock %}
+
 {% block body_classes %}{{ parent() }} hj--content hj--wiki{% endblock %}
 
 {% block content %}

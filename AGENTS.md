@@ -109,7 +109,7 @@ Every media field takes a page-local file name, a `media://` path (Media library
 
 ## After Dark
 
-* The toggle is the plugin's `partials/afterdark-toggle.html.twig`, included in the top bar when the plugin is enabled.
+* The toggle is the plugin's `partials/afterdark-toggle.html.twig`, included when the plugin is enabled. It sits in the menu panel on every page except Wiki and Wiki Article pages, where it is on the top bar. A template picks the place by overriding `{% block afterdark_place %}` with `menu` or `bar`.
 * Regions that change with it carry `data-afterdark-region`: `menu`, `globe-data`, `card`, `content`.
 * Scripts re-initialise on the `afterdark:change` event (`globe.js` rebuilds the system; `dossier.js` re-binds static frames; `wiki.js` re-binds the tree and table of contents).
 

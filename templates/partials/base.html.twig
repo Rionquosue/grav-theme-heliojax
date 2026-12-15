@@ -29,10 +29,14 @@
 </head>
 <body class="hj{% block body_classes %}{{ page.header.body_classes ? ' ' ~ page.header.body_classes }}{% endblock %}">
 {% block header %}
+    {# Where the After Dark switch sits: `menu` (inside the menu panel) or `bar` (on the top bar).
+       Wiki templates override this block with `bar`. #}
+    {% set afterdark_place %}{% block afterdark_place %}menu{% endblock %}{% endset %}
+    {% set afterdark_on = config.plugins.afterdark.enabled %}
     <header class="hj-topbar">
         {% include 'partials/logo.html.twig' %}
         <div class="hj-topbar__actions">
-            {% if config.plugins.afterdark.enabled %}
+            {% if afterdark_on and afterdark_place|trim == 'bar' %}
                 <div class="hj-afterdark">{% include 'partials/afterdark-toggle.html.twig' %}</div>
             {% endif %}
             <button class="hj-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hj-menu">
@@ -40,9 +44,14 @@
             </button>
         </div>
     </header>
-    <nav id="hj-menu" class="hj-menu" aria-label="Site" data-afterdark-region="menu" hidden>
-        {% include 'partials/navigation.html.twig' %}
-    </nav>
+    <div id="hj-menu" class="hj-menu" hidden>
+        <nav aria-label="Site" data-afterdark-region="menu">
+            {% include 'partials/navigation.html.twig' %}
+        </nav>
+        {% if afterdark_on and afterdark_place|trim == 'menu' %}
+            <div class="hj-afterdark hj-afterdark--menu">{% include 'partials/afterdark-toggle.html.twig' %}</div>
+        {% endif %}
+    </div>
 {% endblock %}
 
     <main id="hj-main" class="hj-main">
